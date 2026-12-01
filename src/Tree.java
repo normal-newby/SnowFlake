@@ -9,7 +9,7 @@ public class Tree {
     private static final int width = 36, height = 120;
     private static final int widthDelta = 4, heightDelta = 8, heightDelta2 = 12;
     private static final double leftAngle = 30, rightAngle = 39;
-    private static final double resistanceConstant = 0.02;
+    private static final double resistanceConstant = 0.01;
     private double gustAcceleration, speed;
 
     public void draw(Graphics g, int panelHeight) {

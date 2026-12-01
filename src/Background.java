@@ -8,14 +8,14 @@ public class Background extends JPanel implements ActionListener {
 
     private ArrayList<SnowFlake> snowflakes;
     private Tree tree;
-    private Timer timer, windGustTimer;
+    private Timer timer, windGustTimer, initialTimer;
     private static final int gustTimeRange = 4000, gustLower = 2000;
 
     Background(){
         setBackground(Color.decode("#243056"));
 
         snowflakes = new ArrayList<>();
-        for (int i = 0; i < 20; i++) snowflakes.add(new SnowFlake());
+        for (int i = 0; i < 15; i++) snowflakes.add(new SnowFlake());
 
         tree = new Tree();
 
@@ -25,6 +25,9 @@ public class Background extends JPanel implements ActionListener {
         int delay = gustLower + (int) (Math.random() * gustTimeRange);
         windGustTimer = new Timer(delay, this);
         windGustTimer.start();
+
+        initialTimer = new Timer(4000, this);
+        initialTimer.start();
     }
 
     @Override
@@ -49,6 +52,9 @@ public class Background extends JPanel implements ActionListener {
             SnowFlake.randomAcceleration(acceleration);
             tree.setAcceleration(acceleration);
             windGustTimer.setDelay(gustLower + (int)(Math.random() * gustTimeRange));
+        } else if (e.getSource() == initialTimer) {
+            for (int i = 0; i < 15; i++) snowflakes.add(new SnowFlake());
+            initialTimer.stop();
         }
     }
 }
