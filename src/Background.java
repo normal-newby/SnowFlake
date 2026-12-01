@@ -41,9 +41,13 @@ public class Background extends JPanel implements ActionListener {
         if (e.getSource() == timer) {
             SnowFlake.addSpeed();
             snowflakes.forEach(SnowFlake::move);
+            tree.addSpeed();
             repaint();
         } else if (e.getSource() == windGustTimer){
-            SnowFlake.randomAcceleration();
+            double acceleration = ((Math.random() * 0.2) + 0.2) *
+                    (Math.random() > 0.5 ? 1 : -1); //forward vs backward
+            SnowFlake.randomAcceleration(acceleration);
+            tree.setAcceleration(acceleration);
             windGustTimer.setDelay(gustLower + (int)(Math.random() * gustTimeRange));
         }
     }

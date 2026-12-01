@@ -65,9 +65,8 @@ public class SnowFlake {
         gustSpeed *= 0.99;
     }
 
-    public static void randomAcceleration(){
-        gustAcceleration = ((Math.random() * 0.2) + 0.2) *
-                (Math.random() > 0.5 ? 1 : -1); //forward vs backward
+    public static void randomAcceleration(double acceleration){
+        gustAcceleration = acceleration;
     }
 
     public void draw(Graphics g){
